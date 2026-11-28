@@ -137,7 +137,6 @@ const common = {
     quranFont: "Quran font",
     quranFontDescription: "Choose the typeface used to display Quran verses.",
     quranFontSaved: "Your font choice is saved automatically on this device.",
-    quranFontUthmanicNote: "Hafs Uthmanic typeface by King Fahd Glorious Quran Printing Complex.",
     audio: "Audio",
     audioDescription: "Choose the reciter you would like to listen to.",
     preferredReciter: "Preferred reciter",
