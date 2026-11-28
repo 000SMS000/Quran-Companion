@@ -8,6 +8,7 @@ import SurahReaderPage from './pages/SurahReaderPage';
 import SurahsPage from './pages/SurahsPage';
 import BookmarksPage from "./pages/BookmarksPage";
 import SettingsPage from './pages/SettingsPage';
+import AboutPage from './pages/AboutPage';
 
 function AppRoutes() {
   const { theme } = usePreferences();
@@ -22,6 +23,7 @@ function AppRoutes() {
             <Route path="/surah/:number" element={<SurahReaderPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
             <Route path="/bookmarks" element={<BookmarksPage />} />
           </Route>
