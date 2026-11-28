@@ -6,6 +6,13 @@ return [
     'default_translation' => env('QURAN_DEFAULT_TRANSLATION', 'en.sahih'),
     'default_audio' => env('QURAN_DEFAULT_AUDIO', 'ar.alafasy'),
 
+    'foundation' => [
+        'client_id' => env('QF_CLIENT_ID'),
+        'client_secret' => env('QF_CLIENT_SECRET'),
+        'environment' => env('QF_ENV', 'production'),
+        'scope' => env('QF_CONTENT_SCOPE', 'content.quran.read'),
+    ],
+
     'surah_ayah_counts' => [
         1 => 7, 2 => 286, 3 => 200, 4 => 176, 5 => 120,
         6 => 165, 7 => 206, 8 => 75, 9 => 129, 10 => 109,
