@@ -309,6 +309,7 @@ class QuranApiService
                     $audioAyahs,
                     $translation,
                     $secondTranslation,
+                    $qpcAyahs,
                 ) {
                     $audioAyah = $audioAyahs->get(
                         $ayah['numberInSurah'] ?? null
