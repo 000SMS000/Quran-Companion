@@ -131,11 +131,6 @@ function SettingsPage() {
           <p className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:bg-emerald-900/20 dark:text-emerald-100">
             {t("settings.quranFontSaved")}
           </p>
-          {quranFont === "uthmanic-hafs" && (
-            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              {t("settings.quranFontUthmanicNote")}
-            </p>
-          )}
         </section>
 
         <section className="rounded-xl border border-emerald-900/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
