@@ -61,7 +61,7 @@ class QuranApiService
         $audioEdition ??= (string) config('quran.default_audio');
 
         $cacheKey = sprintf(
-            'quran.surah.v2.%d.%s.%s.%s',
+            'quran.surah.v3.%d.%s.%s.%s.%s',
             $number,
             $translationEdition ?: 'none',
             $audioEdition ?: 'none',
