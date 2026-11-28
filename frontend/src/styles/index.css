@@ -1,13 +1,4 @@
 @import url("https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap");
-@font-face {
-  font-family: "KFGQPC Uthmanic Hafs";
-  src: url("https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2")
-    format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -47,9 +38,6 @@ select {
   font-family: "Noto Naskh Arabic", "Traditional Arabic", serif;
 }
 
-.quran-arabic.quran-font-uthmanic-hafs {
-  font-family: "KFGQPC Uthmanic Hafs", "Amiri Quran", serif;
-}
 
 .quran-arabic.quran-font-system {
   font-family: "Traditional Arabic", "Times New Roman", serif;
