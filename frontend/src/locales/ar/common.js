@@ -137,6 +137,7 @@ const common = {
     quranFont: "خط القرآن الكريم",
     quranFontDescription: "اختر الخط الذي تفضّل القراءة به. يطبّق الاختيار على نص الآيات.",
     quranFontSaved: "يُحفظ اختيار الخط تلقائيًا على هذا الجهاز.",
+    quranFontUthmanicNote: "خط حفص العثماني من مجمع الملك فهد لطباعة المصحف الشريف.",
     audio: "الصوت",
     audioDescription: "اختر القارئ الذي تفضّل الاستماع إلى تلاوته.",
     preferredReciter: "القارئ المفضل",
