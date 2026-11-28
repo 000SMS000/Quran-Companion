@@ -1,5 +1,5 @@
 import { Settings } from "lucide-react";
-import { AUDIO_EDITIONS } from "../contexts/PreferencesContext";
+import { AUDIO_EDITIONS, QURAN_FONTS } from "../contexts/PreferencesContext";
 import { usePreferences } from "../contexts/PreferencesContext";
 import { useTranslation } from "../hooks/useTranslation";
 
@@ -11,6 +11,8 @@ function SettingsPage() {
     setTheme,
     audioEdition,
     setAudioEdition,
+    quranFont,
+    setQuranFont,
   } = usePreferences();
   const { t } = useTranslation();
 
@@ -102,6 +104,32 @@ function SettingsPage() {
                 ? t("settings.light")
                 : t("settings.dark")}
             </span>
+          </p>
+        </section>
+
+        <section className="rounded-xl border border-emerald-900/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <h2 className="text-lg font-semibold text-slate-950 dark:text-white">
+            {t("settings.quranFont")}
+          </h2>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+            {t("settings.quranFontDescription")}
+          </p>
+          <label className="mt-4 block">
+            <span className="sr-only">{t("settings.quranFont")}</span>
+            <select
+              value={quranFont}
+              onChange={(event) => setQuranFont(event.target.value)}
+              className="w-full rounded-md border border-slate-200 bg-white px-3 py-3 text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 dark:border-white/10 dark:bg-slate-900 dark:text-white"
+            >
+              {QURAN_FONTS.map((font) => (
+                <option key={font.id} value={font.id}>
+                  {language === "ar" ? font.nameAr : font.nameEn}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:bg-emerald-900/20 dark:text-emerald-100">
+            {t("settings.quranFontSaved")}
           </p>
         </section>
 
