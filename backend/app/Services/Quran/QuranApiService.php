@@ -55,6 +55,7 @@ class QuranApiService
         ?string $translationEdition = null,
         ?string $audioEdition = null,
         ?string $secondTranslationEdition = null,
+        bool $useQpcHafs = false,
     ): array {
         $translationEdition ??= (string) config('quran.default_translation');
         $audioEdition ??= (string) config('quran.default_audio');
@@ -65,6 +66,7 @@ class QuranApiService
             $translationEdition ?: 'none',
             $audioEdition ?: 'none',
             $secondTranslationEdition ?: 'none',
+            $useQpcHafs ? 'qpc-hafs' : 'uthmani',
         );
 
         return Cache::remember(
@@ -74,7 +76,8 @@ class QuranApiService
                 $number,
                 $translationEdition,
                 $audioEdition,
-                $secondTranslationEdition
+                $secondTranslationEdition,
+                $useQpcHafs
             ) {
                 $requests = [
                     'arabic' => '/surah/'.$number,
@@ -93,6 +96,10 @@ class QuranApiService
 
                 $responses = $this->getMany($requests);
 
+                $qpcAyahs = $useQpcHafs
+                    ? $this->getQpcHafsAyahs($number)
+                    : [];
+
                 return $this->normalizeSurahData(
                     $responses['arabic'],
                     $responses['audio'],
@@ -105,9 +112,108 @@ class QuranApiService
                         ? $responses['secondTranslation']
                         : null,
                     $secondTranslationEdition,
+                    $qpcAyahs,
                 );
             }
         );
+    }
+
+
+    /**
+     * Fetches the QPC Hafs Unicode text that is designed for the
+     * UthmanicHafs1Ver18 font. Credentials and tokens remain server-side.
+     */
+    protected function getQpcHafsAyahs(int $number): array
+    {
+        $clientId = (string) config('quran.foundation.client_id');
+        $clientSecret = (string) config('quran.foundation.client_secret');
+
+        if ($clientId === '' || $clientSecret === '') {
+            throw new RuntimeException(
+                'The Uthmanic Hafs text source is not configured. Add QF_CLIENT_ID and QF_CLIENT_SECRET to the backend environment.',
+                503,
+            );
+        }
+
+        $environment = (string) config('quran.foundation.environment', 'production');
+        $hosts = [
+            'production' => [
+                'auth' => 'https://oauth2.quran.foundation',
+                'api' => 'https://apis.quran.foundation',
+            ],
+            'prelive' => [
+                'auth' => 'https://prelive-oauth2.quran.foundation',
+                'api' => 'https://apis-prelive.quran.foundation',
+            ],
+        ];
+
+        if (!isset($hosts[$environment])) {
+            throw new RuntimeException('Invalid Quran Foundation environment configuration.', 500);
+        }
+
+        $token = Cache::remember(
+            'quran.foundation.access_token.'.md5($clientId),
+            now()->addMinutes(55),
+            function () use ($clientId, $clientSecret, $hosts) {
+                $response = $this->http
+                    ->asForm()
+                    ->withBasicAuth($clientId, $clientSecret)
+                    ->acceptJson()
+                    ->timeout(20)
+                    ->post($hosts[(string) config('quran.foundation.environment', 'production')]['auth'].'/oauth2/token', [
+                        'grant_type' => 'client_credentials',
+                        'scope' => (string) config('quran.foundation.scope', 'content.quran.read'),
+                    ]);
+
+                if (!$response->successful() || !$response->json('access_token')) {
+                    throw new RuntimeException(
+                        'Could not authenticate with Quran Foundation. Check QF credentials and approved Content API scopes.',
+                        $response->status() >= 400 ? $response->status() : 502,
+                    );
+                }
+
+                return $response->json('access_token');
+            }
+        );
+
+        $baseUrl = $hosts[$environment]['api'];
+        $response = $this->http
+            ->baseUrl($baseUrl)
+            ->acceptJson()
+            ->withHeaders([
+                'x-auth-token' => $token,
+                'x-client-id' => $clientId,
+            ])
+            ->timeout((int) config('quran.timeout', 30))
+            ->get('/content/api/v4/verses/by_chapter/'.$number, [
+                'fields' => 'text_qpc_hafs',
+                'per_page' => 300,
+            ]);
+
+        if ($response->status() === 401) {
+            Cache::forget('quran.foundation.access_token.'.md5($clientId));
+            throw new RuntimeException('Quran Foundation authentication expired. Please retry the request.', 502);
+        }
+
+        if (!$response->successful()) {
+            throw new RuntimeException(
+                'Quran Foundation could not provide the QPC Hafs text. Check API access and permissions.',
+                $response->status() >= 400 ? $response->status() : 502,
+            );
+        }
+
+        $verses = $response->json('verses', []);
+
+        if (!is_array($verses) || count($verses) === 0) {
+            throw new RuntimeException('Quran Foundation returned no QPC Hafs verses.', 502);
+        }
+
+        return collect($verses)
+            ->filter(fn (array $verse) => isset($verse['verse_number'], $verse['text_qpc_hafs']))
+            ->mapWithKeys(fn (array $verse) => [
+                (int) $verse['verse_number'] => $verse['text_qpc_hafs'],
+            ])
+            ->all();
     }
 
     public function getSurahAudio(int $number, string $audioEdition): array
@@ -163,6 +269,7 @@ class QuranApiService
         string $audioEdition,
         ?array $secondTranslation = null,
         ?string $secondTranslationEdition = null,
+        array $qpcAyahs = [],
     ): array {
         $audioAyahs = collect($audio['ayahs'] ?? [])
             ->keyBy('numberInSurah');
@@ -215,7 +322,9 @@ class QuranApiService
                     return [
                         'number' => $ayah['number'] ?? null,
                         'numberInSurah' => $ayah['numberInSurah'] ?? null,
-                        'text' => $ayah['text'] ?? null,
+                        'text' => $qpcAyahs[$ayah['numberInSurah'] ?? 0]
+                            ?? $ayah['text']
+                            ?? null,
                         'juz' => $ayah['juz'] ?? null,
                         'page' => $ayah['page'] ?? null,
                         'sajda' => $ayah['sajda'] ?? false,
