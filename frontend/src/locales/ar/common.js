@@ -6,6 +6,7 @@ const common = {
     bookmarks: "المحفوظات",
     settings: "الإعدادات",
     about: "حول التطبيق",
+    contact: "تواصل معنا",
   },
   common: {
     loading: "جارٍ التحميل...",
@@ -49,6 +50,19 @@ const common = {
     },
     developedBy: "تطوير وتصميم",
     developerCaption: "صُنع بعناية ليكون رفيقًا في قراءة القرآن وتدبّره.",
+  },
+  contact: {
+    title: "تواصل معنا",
+    description: "يسعدنا استقبال استفساراتك واقتراحاتك وملاحظاتك للمساعدة في تطوير سراج.",
+    emailTitle: "البريد الإلكتروني",
+    emailDescription: "للاستفسارات والملاحظات العامة.",
+    emailAction: "إرسال بريد إلكتروني",
+    whatsappTitle: "واتساب",
+    whatsappDescription: "للتواصل المباشر والرسائل السريعة.",
+    whatsappAction: "تواصل عبر واتساب",
+    githubTitle: "GitHub",
+    githubDescription: "للاطلاع على المشروع ومتابعة تطويره والإبلاغ عن المشكلات التقنية.",
+    githubAction: "زيارة GitHub",
   },
   surahs: {
     eyebrow: "القرآن الكريم",
