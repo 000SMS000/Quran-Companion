@@ -199,7 +199,10 @@ function SurahReaderPage() {
     setLoading(true);
     setError("");
 
-    getSurah(number, { translation })
+    getSurah(number, {
+        translation,
+        ...(quranFont === "uthmanic-hafs" ? { font: "uthmanic-hafs" } : {}),
+      })
       .then((data) => {
         if (!cancelled) setSurah(data);
       })
@@ -216,7 +219,7 @@ function SurahReaderPage() {
     return () => {
       cancelled = true;
     };
-  }, [number, translation]);
+  }, [number, translation, quranFont]);
 
   // EveryAyah serves one MP3 file per ayah for each supported reciter.
   const tracks = useMemo(() => {
