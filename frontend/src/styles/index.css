@@ -34,10 +34,9 @@ select {
   font-family: "Amiri Quran", "Amiri", serif;
 }
 
-.quran-arabic.quran-font-noto {
+.quran-arabic.quran-font-noto-naskh {
   font-family: "Noto Naskh Arabic", "Traditional Arabic", serif;
 }
-
 
 .quran-arabic.quran-font-system {
   font-family: "Traditional Arabic", "Times New Roman", serif;
