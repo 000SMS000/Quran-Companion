@@ -33,12 +33,15 @@ class QuranController extends Controller
         $validated = $request->validate([
             'translation' => ['sometimes', 'string', 'max:80'],
             'audio' => ['sometimes', 'string', 'max:80'],
+            'font' => ['sometimes', 'string', 'in:uthmanic-hafs'],
         ]);
 
         return $this->respond(fn () => $this->quran->getSurah(
             $number,
             $validated['translation'] ?? null,
             $validated['audio'] ?? null,
+            null,
+            ($validated['font'] ?? null) === 'uthmanic-hafs',
         ));
     }
 
