@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -25,5 +26,18 @@ select {
 
 .quran-arabic {
   font-family:
-    "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Traditional Arabic", serif;
+    "Amiri Quran", "Amiri", "Scheherazade New", "Noto Naskh Arabic",
+    "Traditional Arabic", serif;
+}
+
+.quran-arabic.quran-font-amiri {
+  font-family: "Amiri Quran", "Amiri", serif;
+}
+
+.quran-arabic.quran-font-noto {
+  font-family: "Noto Naskh Arabic", "Traditional Arabic", serif;
+}
+
+.quran-arabic.quran-font-system {
+  font-family: "Traditional Arabic", "Times New Roman", serif;
 }
