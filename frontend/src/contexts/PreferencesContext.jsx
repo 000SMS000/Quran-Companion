@@ -12,6 +12,13 @@ const PreferencesContext = createContext(null);
 const LANGUAGE_STORAGE_KEY = "quran_companion_language";
 const THEME_STORAGE_KEY = "quran_companion_theme";
 const AUDIO_EDITION_STORAGE_KEY = "quran_companion_audio_edition";
+const QURAN_FONT_STORAGE_KEY = "quran_companion_quran_font";
+export const QURAN_FONTS = [
+  { id: "amiri-quran", nameAr: "أميري قرآن", nameEn: "Amiri Quran" },
+  { id: "noto-naskh", nameAr: "نسخ", nameEn: "Noto Naskh Arabic" },
+  { id: "system", nameAr: "خط الجهاز الافتراضي", nameEn: "System default" },
+];
+export const DEFAULT_QURAN_FONT = "amiri-quran";
 export const AUDIO_EDITIONS = [
   {
     "id": "everyayah.minshawy.murattal.128",
@@ -126,6 +133,13 @@ export function PreferencesProvider({ children }) {
       AUDIO_EDITIONS.map((edition) => edition.id),
     ),
   );
+  const [quranFont, setQuranFontState] = useState(() =>
+    getStoredValue(
+      QURAN_FONT_STORAGE_KEY,
+      DEFAULT_QURAN_FONT,
+      QURAN_FONTS.map((font) => font.id),
+    ),
+  );
 
   const setLanguage = useCallback((value) => {
     if (value === "ar" || value === "en") {
@@ -137,6 +151,15 @@ export function PreferencesProvider({ children }) {
     if (value === "light" || value === "dark") {
       setThemeState(value);
     }
+  }, []);
+
+  const setQuranFont = useCallback((value) => {
+    if (!QURAN_FONTS.some((font) => font.id === value)) {
+      return;
+    }
+
+    writeStorage(QURAN_FONT_STORAGE_KEY, value);
+    setQuranFontState(value);
   }, []);
 
   const setAudioEdition = useCallback((value) => {
@@ -174,6 +197,10 @@ export function PreferencesProvider({ children }) {
     writeStorage(AUDIO_EDITION_STORAGE_KEY, audioEdition);
   }, [audioEdition]);
 
+  useEffect(() => {
+    writeStorage(QURAN_FONT_STORAGE_KEY, quranFont);
+  }, [quranFont]);
+
   const value = useMemo(
     () => ({
       language,
@@ -182,6 +209,8 @@ export function PreferencesProvider({ children }) {
       setTheme,
       audioEdition,
       setAudioEdition,
+      quranFont,
+      setQuranFont,
     }),
     [
       language,
@@ -190,6 +219,8 @@ export function PreferencesProvider({ children }) {
       setTheme,
       audioEdition,
       setAudioEdition,
+      quranFont,
+      setQuranFont,
     ],
   );
 
