@@ -16,7 +16,6 @@ const QURAN_FONT_STORAGE_KEY = "quran_companion_quran_font";
 export const QURAN_FONTS = [
   { id: "amiri-quran", nameAr: "أميري قرآن", nameEn: "Amiri Quran" },
   { id: "noto-naskh", nameAr: "نسخ", nameEn: "Noto Naskh Arabic" },
-  { id: "uthmanic-hafs", nameAr: "مصحف المدينة — حفص", nameEn: "Madinah Mushaf — Uthmanic Hafs" },
   { id: "system", nameAr: "خط الجهاز الافتراضي", nameEn: "System default" },
 ];
 export const DEFAULT_QURAN_FONT = "amiri-quran";
