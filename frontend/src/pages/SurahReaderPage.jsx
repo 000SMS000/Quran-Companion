@@ -32,7 +32,7 @@ function SurahReaderPage() {
     retryQueueSync,
     setTrackPlaybackState,
   } = useAudioPlayer();
-  const { audioEdition, language } = usePreferences();
+  const { audioEdition, language, quranFont } = usePreferences();
   const { t } = useTranslation();
 
   const [surah, setSurah] = useState(null);
@@ -314,7 +314,7 @@ function SurahReaderPage() {
               </div>
 
               <p
-                className="quran-arabic text-end text-5xl text-emerald-950 dark:text-emerald-100"
+                className={`quran-arabic quran-font-${quranFont} text-end text-5xl text-emerald-950 dark:text-emerald-100`}
                 dir="rtl"
               >
                 {surah.name}
@@ -384,7 +384,7 @@ function SurahReaderPage() {
             {/* Bismillah */}
             {surah.number !== 9 && (
               <div
-                className="quran-arabic mb-8 text-center text-2xl leading-loose text-emerald-900 dark:text-emerald-100"
+                className={`quran-arabic quran-font-${quranFont} mb-8 text-center text-2xl leading-loose text-emerald-900 dark:text-emerald-100`}
                 dir="rtl"
               >
                 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
@@ -393,7 +393,7 @@ function SurahReaderPage() {
 
             <div
               dir="rtl"
-              className="quran-arabic text-end leading-[2.5] text-slate-900 dark:text-white"
+              className={`quran-arabic quran-font-${quranFont} text-end leading-[2.5] text-slate-900 dark:text-white`}
               style={{ fontSize: `${fontSize}px` }}
             >
               {surah.ayahs.map((ayah, index) => {
