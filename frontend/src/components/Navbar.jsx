@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { BookOpen, Bookmark, House, Search, Settings } from "lucide-react";
+import { BookOpen, Bookmark, House, Search, Settings, Info } from "lucide-react";
 import { useTranslation } from "../hooks/useTranslation";
 
 const navItems = [
@@ -8,6 +8,7 @@ const navItems = [
   { to: "/search", label: "nav.search", icon: Search },
   { to: "/bookmarks", label: "nav.bookmarks", icon: Bookmark },
   { to: "/settings", label: "nav.settings", icon: Settings },
+  { to: "/about", label: "nav.about", icon: Info },
 ];
 
 function Navbar() {
@@ -48,7 +49,7 @@ function Navbar() {
           ))}
         </div>
 
-        <div className="grid grid-cols-5 gap-1 sm:hidden">
+        <div className="grid grid-cols-6 gap-1 sm:hidden">
           {navItems.map((item) => {
             const Icon = item.icon;
 
