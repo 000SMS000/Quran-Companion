@@ -6,6 +6,7 @@ const common = {
     bookmarks: "Bookmarks",
     settings: "Settings",
     about: "About",
+    contact: "Contact",
   },
   common: {
     loading: "Loading...",
@@ -49,6 +50,19 @@ const common = {
     },
     developedBy: "Developed by",
     developerCaption: "Made with care to accompany your Quran reading and reflection.",
+  },
+  contact: {
+    title: "Get in touch",
+    description: "We welcome your questions, suggestions, and feedback to help us improve Siraj.",
+    emailTitle: "Email",
+    emailDescription: "For general questions and feedback.",
+    emailAction: "Send an email",
+    whatsappTitle: "WhatsApp",
+    whatsappDescription: "For direct contact and quick messages.",
+    whatsappAction: "Message on WhatsApp",
+    githubTitle: "GitHub",
+    githubDescription: "Explore the project, follow its development, or report technical issues.",
+    githubAction: "Visit GitHub",
   },
   surahs: {
     eyebrow: "The Quran",
