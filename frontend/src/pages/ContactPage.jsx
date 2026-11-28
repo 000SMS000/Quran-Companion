@@ -1,4 +1,4 @@
-import { Github, Mail, MessageCircle, ExternalLink } from "lucide-react";
+import { Code2, Mail, MessageCircle, ExternalLink } from "lucide-react";
 import { useTranslation } from "../hooks/useTranslation";
 
 function ContactPage() {
@@ -22,7 +22,7 @@ function ContactPage() {
       action: t("contact.whatsappAction"),
     },
     {
-      icon: Github,
+      icon: Code2,
       title: t("contact.githubTitle"),
       description: t("contact.githubDescription"),
       value: "github.com/000SMS000",
