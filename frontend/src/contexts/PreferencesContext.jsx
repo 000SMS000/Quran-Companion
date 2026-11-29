@@ -123,7 +123,7 @@ function getInitialTheme() {
 
 export function PreferencesProvider({ children }) {
   const [language, setLanguageState] = useState(() =>
-    getStoredValue(LANGUAGE_STORAGE_KEY, "en", ["ar", "en"]),
+    getStoredValue(LANGUAGE_STORAGE_KEY, "ar", ["ar", "en"]),
   );
   const [theme, setThemeState] = useState(getInitialTheme);
   const [audioEdition, setAudioEditionState] = useState(() =>
