@@ -50,7 +50,7 @@ function Navbar() {
           ))}
         </div>
 
-        <div className="grid grid-cols-7 gap-1 sm:hidden">
+        <div className="grid grid-cols-4 gap-1 sm:hidden">
           {navItems.map((item) => {
             const Icon = item.icon;
 
@@ -61,7 +61,7 @@ function Navbar() {
                 end={item.to === "/"}
                 aria-label={t(item.label)}
                 className={({ isActive }) =>
-                  `flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[10px] font-medium transition ${
+                  `flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-2 py-2 text-xs font-medium transition ${
                     isActive
                       ? "bg-emerald-700 text-white"
                       : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"
@@ -69,7 +69,7 @@ function Navbar() {
                 }
               >
                 <Icon className="h-5 w-5 shrink-0" />
-                <span>{t(item.label)}</span>
+                <span className="whitespace-nowrap">{t(item.label)}</span>
               </NavLink>
             );
           })}
