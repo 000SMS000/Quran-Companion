@@ -110,6 +110,7 @@ class QuranApiService
         );
     }
 
+
     public function getSurahAudio(int $number, string $audioEdition): array
     {
         $cacheKey = sprintf(

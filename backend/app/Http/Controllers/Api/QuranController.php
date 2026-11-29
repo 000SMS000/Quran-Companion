@@ -39,6 +39,7 @@ class QuranController extends Controller
             $number,
             $validated['translation'] ?? null,
             $validated['audio'] ?? null,
+            null,
         ));
     }
 
