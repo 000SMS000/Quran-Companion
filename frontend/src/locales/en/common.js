@@ -162,6 +162,7 @@ const common = {
   },
   audioPlayer: {
     selectAyah: "Choose a verse to listen",
+    chooseAyahFirst: "Choose a verse from the Surah first to start listening."
     recitation: "Quran recitation",
     loading: "Loading audio...",
     playbackError: "Audio playback failed. Please try again.",
