@@ -485,11 +485,6 @@ function AudioPlayer() {
               currentTrack?.subtitle ?? t("audioPlayer.selectAyah")
             )}
           </p>
-          {selectionNotice && !currentTrack && (
-            <p role="status" className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300">
-              {t("audioPlayer.chooseAyahFirst")}
-            </p>
-          )}
         </div>
 
         <div className="flex flex-1 items-center gap-3">
@@ -503,27 +498,49 @@ function AudioPlayer() {
             <SkipBack className="h-5 w-5 rtl:-scale-x-100" />
           </button>
 
-          <button
-            type="button"
-            onClick={togglePlayback}
-            disabled={playbackState === "error"}
-            className="rounded-full bg-emerald-700 p-3 text-white shadow-sm transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-slate-300 dark:disabled:bg-slate-700"
-            aria-label={
-              playbackState === "loading"
-                ? t("audioPlayer.loading")
-                : playbackState === "playing"
-                  ? t("audioPlayer.pause")
-                  : t("audioPlayer.play")
-            }
+          <div
+            className="group relative"
+            onMouseEnter={() => {
+              if (!currentTrack) setSelectionNotice(true);
+            }}
+            onMouseLeave={() => setSelectionNotice(false)}
+            onClick={() => {
+              if (!currentTrack) setSelectionNotice(true);
+            }}
           >
-            {playbackState === "loading" ? (
-              <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-            ) : playbackState === "playing" ? (
-              <Pause className="h-5 w-5" />
-            ) : (
-              <Play className="h-5 w-5" />
+            {!currentTrack && selectionNotice && (
+              <div
+                role="status"
+                className="absolute bottom-full left-1/2 z-50 mb-3 w-max max-w-[min(18rem,80vw)] -translate-x-1/2 rounded-lg bg-slate-900 px-3 py-2 text-center text-xs font-medium text-white shadow-lg dark:bg-slate-700"
+              >
+                {t("audioPlayer.chooseAyahFirst")}
+                <span className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-slate-900 dark:border-t-slate-700" />
+              </div>
             )}
-          </button>
+            <button
+              type="button"
+              onClick={togglePlayback}
+              disabled={!currentTrack || playbackState === "error"}
+              className="rounded-full bg-emerald-700 p-3 text-white shadow-sm transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 dark:disabled:bg-slate-700 dark:disabled:text-slate-400"
+              aria-label={
+                !currentTrack
+                  ? t("audioPlayer.chooseAyahFirst")
+                  : playbackState === "loading"
+                    ? t("audioPlayer.loading")
+                    : playbackState === "playing"
+                      ? t("audioPlayer.pause")
+                      : t("audioPlayer.play")
+              }
+            >
+              {playbackState === "loading" && currentTrack ? (
+                <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+              ) : playbackState === "playing" ? (
+                <Pause className="h-5 w-5" />
+              ) : (
+                <Play className="h-5 w-5" />
+              )}
+            </button>
+          </div>
 
           <span className="sr-only" role="status" aria-live="polite">
             {playbackState === "loading" ? t("audioPlayer.loading") : ""}
