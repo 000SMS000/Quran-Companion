@@ -162,6 +162,7 @@ const common = {
   },
   audioPlayer: {
     selectAyah: "اختر آية للاستماع إليها",
+    chooseAyahFirst: "اختر آية من السورة أولًا للاستماع إليها.",
     recitation: "تلاوة قرآنية",
     loading: "جارٍ تحميل التلاوة...",
     playbackError: "تعذر تشغيل التلاوة. حاول مرة أخرى.",
