@@ -70,6 +70,7 @@ function AudioPlayer() {
   const [playbackErrorKey, setPlaybackErrorKey] = useState(
     "audioPlayer.playbackError",
   );
+  const [selectionNotice, setSelectionNotice] = useState(false);
   const generationRef = useRef(0);
   const shouldAutoplayRef = useRef(Boolean(currentTrack));
   const playRequestedRef = useRef(false);
@@ -81,6 +82,12 @@ function AudioPlayer() {
   const audioEditionRef = useRef(audioEdition);
   const navigationRef = useRef({ canPlayNext, playNext });
   currentTrackRef.current = currentTrack;
+
+  useEffect(() => {
+    if (currentTrack) {
+      setSelectionNotice(false);
+    }
+  }, [currentTrack?.id]);
   audioEditionRef.current = audioEdition;
   navigationRef.current = { canPlayNext, playNext };
 
@@ -368,9 +375,16 @@ function AudioPlayer() {
   function togglePlayback() {
     const audio = audioRef.current;
 
-    if (!audio || !currentTrack) {
+    if (!audio) {
       return;
     }
+
+    if (!currentTrack) {
+      setSelectionNotice(true);
+      return;
+    }
+
+    setSelectionNotice(false);
 
     if (playbackState === "loading") {
       shouldAutoplayRef.current = false;
@@ -468,9 +482,14 @@ function AudioPlayer() {
                 </button>
               </span>
             ) : (
-              currentTrack?.subtitle ?? t("audioPlayer.recitation")
+              currentTrack?.subtitle ?? t("audioPlayer.selectAyah")
             )}
           </p>
+          {selectionNotice && !currentTrack && (
+            <p role="status" className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300">
+              {t("audioPlayer.chooseAyahFirst")}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-1 items-center gap-3">
@@ -487,10 +506,7 @@ function AudioPlayer() {
           <button
             type="button"
             onClick={togglePlayback}
-            disabled={
-              !currentTrack ||
-              playbackState === "error"
-            }
+            disabled={playbackState === "error"}
             className="rounded-full bg-emerald-700 p-3 text-white shadow-sm transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-slate-300 dark:disabled:bg-slate-700"
             aria-label={
               playbackState === "loading"
