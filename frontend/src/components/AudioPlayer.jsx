@@ -482,7 +482,7 @@ function AudioPlayer() {
                 </button>
               </span>
             ) : (
-              currentTrack?.subtitle ?? t("audioPlayer.selectAyah")
+              currentTrack?.subtitle ?? ""
             )}
           </p>
         </div>
